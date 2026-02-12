@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import HunterList from '@/components/hunters/HunterList';
 import HunterFilter from '@/components/hunters/HunterFilter';
-import { mockProfiles, mockScores } from '@/lib/mock-data';
+import { getHunterProfiles, mockScores } from '@/lib/mock-data';
 
 export default function HuntersPage() {
     const [searchQuery, setSearchQuery] = useState('');
@@ -15,8 +15,10 @@ export default function HuntersPage() {
         );
     };
 
+    const hunterProfiles = getHunterProfiles();
+
     const filteredProfiles = useMemo(() => {
-        let result = mockProfiles;
+        let result = hunterProfiles;
 
         // Text search
         if (searchQuery.trim()) {
@@ -36,7 +38,7 @@ export default function HuntersPage() {
         }
 
         return result;
-    }, [searchQuery, selectedHolidays]);
+    }, [searchQuery, selectedHolidays, hunterProfiles]);
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
@@ -77,7 +79,7 @@ export default function HuntersPage() {
                                 fontFamily: "var(--font-cinzel), 'Cinzel', serif",
                                 fontWeight: 'bold',
                             }}>
-                                {filteredProfiles.length} / {mockProfiles.length}
+                                {filteredProfiles.length} / {hunterProfiles.length}
                             </span>
                         </div>
                     </div>

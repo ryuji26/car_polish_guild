@@ -5,7 +5,7 @@ export interface Profile {
     hunter_name: string;
     title: string;
     avatar_url: string | null;
-    role: 'master' | 'examiner' | 'member';
+    role: 'master' | 'examiner' | 'member' | 'sponsor';
     regular_holidays: string[];
     bio: string;
     created_at: string;
@@ -35,4 +35,19 @@ export interface Post {
     updated_at: string;
     // Joined
     author?: Profile;
+}
+
+export interface Sponsor {
+    id: string;
+    user_id: string;
+    company_name: string;
+    logo_url: string | null;
+    website_url: string | null;
+    description: string;
+    ad_image_url: string | null;
+    plan: 'gold' | 'silver' | 'bronze';
+    display_order: number;
+    is_active: boolean;
+    created_at: string;
+    updated_at: string;
 }

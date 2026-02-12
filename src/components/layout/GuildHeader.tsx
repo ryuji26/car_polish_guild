@@ -8,6 +8,7 @@ const navItems = [
     { href: '/guild-card', label: 'ギルドカード', icon: '📜' },
     { href: '/quest-board', label: 'クエストボード', icon: '📋' },
     { href: '/hunters', label: 'ハンター名簿', icon: '👥' },
+    { href: '/sponsors', label: '協賛企業', icon: '🏢' },
 ];
 
 export default function GuildHeader() {

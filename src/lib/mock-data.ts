@@ -1,4 +1,4 @@
-import { Profile, Score, Post } from './supabase/types';
+import { Profile, Score, Post, Sponsor } from './supabase/types';
 
 // ===== モックプロフィール =====
 export const mockProfiles: Profile[] = [
@@ -56,6 +56,40 @@ export const mockProfiles: Profile[] = [
         bio: 'バフ仕上げの美しさに魅了され、日々技術を磨いています。',
         created_at: '2024-04-20T00:00:00Z',
         updated_at: '2024-04-20T00:00:00Z',
+    },
+    // ===== 協賛企業プロフィール =====
+    {
+        id: 'sp1',
+        hunter_name: '三和研磨工業',
+        title: '協賛企業',
+        avatar_url: null,
+        role: 'sponsor',
+        regular_holidays: [],
+        bio: '研磨材・コンパウンドの総合メーカー',
+        created_at: '2024-01-10T00:00:00Z',
+        updated_at: '2024-01-10T00:00:00Z',
+    },
+    {
+        id: 'sp2',
+        hunter_name: 'ポリッシュプロショップ',
+        title: '協賛企業',
+        avatar_url: null,
+        role: 'sponsor',
+        regular_holidays: [],
+        bio: '研磨道具の専門販売店',
+        created_at: '2024-02-01T00:00:00Z',
+        updated_at: '2024-02-01T00:00:00Z',
+    },
+    {
+        id: 'sp3',
+        hunter_name: 'メタルコート・ジャパン',
+        title: '協賛企業',
+        avatar_url: null,
+        role: 'sponsor',
+        regular_holidays: [],
+        bio: 'コーティング剤の研究開発企業',
+        created_at: '2024-03-01T00:00:00Z',
+        updated_at: '2024-03-01T00:00:00Z',
     },
 ];
 
@@ -122,6 +156,52 @@ export const mockPosts: Post[] = [
     },
 ];
 
+// ===== モック協賛企業 =====
+export const mockSponsors: Sponsor[] = [
+    {
+        id: 'sponsor1',
+        user_id: 'sp1',
+        company_name: '三和研磨工業株式会社',
+        logo_url: null,
+        website_url: 'https://example.com/sanwa',
+        description: '創業50年の研磨材・コンパウンドの総合メーカー。プロ仕様の「ミラーフィニッシュ」シリーズは業界トップシェアを誇ります。鏡面仕上げに必要な全ての研磨材を取り揃えております。',
+        ad_image_url: null,
+        plan: 'gold',
+        display_order: 1,
+        is_active: true,
+        created_at: '2024-01-10T00:00:00Z',
+        updated_at: '2024-01-10T00:00:00Z',
+    },
+    {
+        id: 'sponsor2',
+        user_id: 'sp2',
+        company_name: 'ポリッシュプロショップ',
+        logo_url: null,
+        website_url: 'https://example.com/polish-pro',
+        description: '研磨のプロフェッショナルが選ぶ道具を厳選して販売。バフ、ペーパー、コンパウンドはもちろん、最新のポリッシャーまで幅広く取り扱い。ギルドメンバー限定の特別割引あり！',
+        ad_image_url: null,
+        plan: 'silver',
+        display_order: 2,
+        is_active: true,
+        created_at: '2024-02-01T00:00:00Z',
+        updated_at: '2024-02-01T00:00:00Z',
+    },
+    {
+        id: 'sponsor3',
+        user_id: 'sp3',
+        company_name: 'メタルコート・ジャパン',
+        logo_url: null,
+        website_url: 'https://example.com/metalcoat',
+        description: '最先端のナノテクノロジーを活用したコーティング剤を開発。研磨後の保護に最適な「シールドコート」は、驚異の撥水性と耐久性を実現。サンプル無料配布中。',
+        ad_image_url: null,
+        plan: 'bronze',
+        display_order: 3,
+        is_active: true,
+        created_at: '2024-03-01T00:00:00Z',
+        updated_at: '2024-03-01T00:00:00Z',
+    },
+];
+
 // ===== ヘルパー =====
 export function getProfileById(id: string): Profile | undefined {
     return mockProfiles.find(p => p.id === id);
@@ -136,4 +216,19 @@ export function getPostsWithAuthors(): (Post & { author: Profile })[] {
         ...post,
         author: getProfileById(post.author_id)!,
     })).filter(post => post.author);
+}
+
+/** ハンター名簿用: sponsorロールを除外 */
+export function getHunterProfiles(): Profile[] {
+    return mockProfiles.filter(p => p.role !== 'sponsor');
+}
+
+export function getSponsorById(id: string): Sponsor | undefined {
+    return mockSponsors.find(s => s.id === id);
+}
+
+export function getActiveSponsors(): Sponsor[] {
+    return mockSponsors
+        .filter(s => s.is_active)
+        .sort((a, b) => a.display_order - b.display_order);
 }

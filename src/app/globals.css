@@ -332,3 +332,64 @@ body {
   border-color: var(--guild-brass);
   box-shadow: 0 0 10px rgba(196, 147, 63, 0.2);
 }
+
+/* ===== Sponsor Plan Badges ===== */
+.badge-gold {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(196, 147, 63, 0.2));
+  border: 1px solid #ffd700;
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+.badge-silver {
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.25), rgba(138, 133, 128, 0.2));
+  border: 1px solid #c0c0c0;
+  color: #c0c0c0;
+  text-shadow: 0 0 8px rgba(192, 192, 192, 0.3);
+}
+
+.badge-bronze {
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.25), rgba(180, 110, 40, 0.2));
+  border: 1px solid #cd7f32;
+  color: #cd7f32;
+  text-shadow: 0 0 8px rgba(205, 127, 50, 0.3);
+}
+
+/* ===== Sponsor Card ===== */
+.sponsor-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sponsor-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(196, 147, 63, 0.15);
+}
+
+/* ===== Order Arrow Buttons ===== */
+.order-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 1px solid var(--guild-iron);
+  background: rgba(45, 27, 14, 0.8);
+  color: var(--guild-parchment);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.order-arrow:hover {
+  border-color: var(--guild-brass);
+  background: rgba(196, 147, 63, 0.15);
+  color: var(--guild-brass);
+}
+
+.order-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
