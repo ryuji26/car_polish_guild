@@ -37,6 +37,7 @@ export const ROLES = {
   master: { label: 'ギルドマスター', badge: '👑', color: 'guild-brass' },
   examiner: { label: '検定官', badge: '⚖️', color: 'guild-ember' },
   member: { label: 'メンバー', badge: '🛡️', color: 'guild-stone' },
+  sponsor: { label: '協賛企業', badge: '🏢', color: 'guild-silver' },
 } as const;
 
 export type RoleKey = keyof typeof ROLES;
